@@ -40,11 +40,13 @@ a{color:inherit}
 .nav.solid{background:rgba(11,17,25,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom-color:var(--line)}
 .nav .brand{flex:none;font-family:var(--display);font-weight:600;letter-spacing:.08em;font-size:16px;color:var(--petal);text-decoration:none}
 .tbtn{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(11,17,25,.55);color:var(--ice);cursor:pointer;transition:all .25s}
-.tbtn svg{width:16px;height:16px}
+.tbtn{position:relative}
+.tbtn .sf{width:18px;height:18px;background:currentColor;-webkit-mask:url(img/snow.png) center/contain no-repeat;mask:url(img/snow.png) center/contain no-repeat;transition:opacity .25s}
+.tbtn::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:2px;border-radius:1px;background:currentColor;box-shadow:0 0 0 1.5px rgba(11,17,25,.9);transform:translate(-50%,-50%) rotate(-45deg) scaleX(0);transition:transform .25s}
+.tbtn[aria-pressed=false]::after{transform:translate(-50%,-50%) rotate(-45deg) scaleX(1)}
+.tbtn[aria-pressed=false] .sf{opacity:.55}
 .tbtn:hover{border-color:var(--ice-dim)}
-.tbtn .slash{opacity:0}
 .tbtn[aria-pressed=false]{color:var(--mute)}
-.tbtn[aria-pressed=false] .slash{opacity:1}
 #lang{flex:none;background:rgba(11,17,25,.55);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
 #lang:hover{border-color:var(--ice-dim)}
 #lang option{background:var(--bg2);color:var(--text)}
@@ -269,7 +271,7 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
 <nav class="nav" id="nav" aria-label="섹션 이동">
   <a class="brand" href="#top">봄의 신부에게</a>
   <ul id="links"></ul>
-  <button id="snowBtn" class="tbtn" type="button" aria-pressed="true" aria-label="눈 효과 끄기" title="눈 효과"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2"/><path class="slash" d="M4 4l16 16" stroke-width="2"/></svg></button>
+  <button id="snowBtn" class="tbtn" type="button" aria-pressed="true" aria-label="눈 효과 끄기" title="눈 효과"><span class="sf"></span></button>
   <select id="lang" aria-label="언어"><option value="ko">한국어</option><option value="ja">日本語</option><option value="en">English</option><option value="zh-TW">繁體中文</option><option value="es">Español</option></select>
   <div class="prog" id="prog"></div>
 </nav>
