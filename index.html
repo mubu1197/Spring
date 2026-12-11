@@ -48,9 +48,9 @@ section,header{scroll-margin-top:56px}
 /* 히어로 */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;background:url(img/hero.webp) center 35%/cover no-repeat;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(8,12,18,.45),transparent 70%),linear-gradient(180deg,rgba(11,17,25,.15) 0%,rgba(11,17,25,.2) 55%,rgba(11,17,25,.85) 90%,var(--bg) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 55% 34% at 50% 50%,rgba(8,12,18,.3),transparent 100%),linear-gradient(180deg,rgba(11,17,25,.3) 0%,rgba(11,17,25,.28) 60%,var(--bg) 100%)}
 .hero .inner{padding:0 20px 6vh;max-width:900px}
-.hero h1{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(42px,9vw,104px);line-height:1.25;letter-spacing:.05em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55),0 6px 60px rgba(0,0,0,.6)}
+.hero h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(36px,6.4vw,72px);line-height:1.4;letter-spacing:.07em;color:var(--title);text-shadow:0 1px 3px rgba(0,0,0,.5),0 2px 24px rgba(0,0,0,.6)}
 .cue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:inline-flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:#cfdbe8;text-decoration:none;letter-spacing:.3em}
 .cue i{width:1px;height:40px;background:linear-gradient(var(--petal),transparent);animation:cue 2.4s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
@@ -104,7 +104,8 @@ h3{font-family:var(--display);font-weight:400;color:var(--title);font-size:24px;
 .ph.has{border:1px solid var(--line)}
 .ph.has .phin{display:none}
 .ph.has figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 10px;font-size:13px;color:var(--title);background:linear-gradient(transparent,rgba(8,12,18,.75));text-align:left}
-.wide{margin:0 0 40px}
+.wide{max-width:860px;margin:0 auto 40px}
+.ph[data-img="songnight"] img{object-position:50% 25%}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:52px}
 
 /* 신부 */
@@ -136,13 +137,14 @@ h3{font-family:var(--display);font-weight:400;color:var(--title);font-size:24px;
 .hair .strand::after{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 2px,transparent 2px 14px);mix-blend-mode:soft-light}
 .hair .l{position:absolute;top:6px;font-family:var(--latin);font-style:italic;font-size:11px;letter-spacing:.2em;color:var(--mute)}
 .hair .l.a{left:0}.hair .l.b{right:0}
-.notes{display:flex;justify-content:center;gap:8px;margin:0 0 26px;flex-wrap:wrap}
-.notes button{width:44px;height:44px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-family:var(--latin);font-style:italic;font-size:15px;cursor:pointer;transform:rotate(45deg);transition:all .25s}
-.notes button span{display:block;transform:rotate(-45deg)}
+.notes{position:relative;display:flex;justify-content:space-between;max-width:600px;margin:0 auto 30px;padding:0}
+.notes::before{content:"";position:absolute;left:14px;right:14px;top:50%;height:1px;background:var(--line)}
+.notes button{position:relative;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:var(--bg2);color:var(--mute);font-family:var(--serif);font-size:13px;line-height:1;cursor:pointer;padding:0;transition:all .25s}
+.notes button span{display:block}
 .notes button:hover{border-color:var(--ice);color:var(--title)}
-.notes button.on{background:linear-gradient(135deg,var(--sky),#4aa8c8);border-color:var(--sky);color:#06222c}
-.notes button.cur{box-shadow:0 0 0 3px rgba(244,184,200,.35)}
-.notes{padding:10px 0}
+.notes button.on{background:var(--sky);border-color:var(--sky);color:#06222c}
+.notes button.cur{box-shadow:0 0 0 3px var(--bg2),0 0 0 4px var(--petal)}
+@media(max-width:560px){.notes button{width:24px;height:24px;font-size:11px}.notes::before{left:12px;right:12px}}
 .songstate{min-height:150px;border:1px solid var(--line);background:var(--panel);padding:26px 30px;text-align:left}
 .songstate .tag{margin-bottom:4px}
 .songstate h3{margin-bottom:8px}
@@ -165,7 +167,7 @@ h3{font-family:var(--display);font-weight:400;color:var(--title);font-size:24px;
 .split>div:last-child{border-left:1px solid var(--line);background:linear-gradient(180deg,rgba(244,184,200,.08),transparent)}
 .split .tag{color:var(--ice)}
 .split>div:last-child .tag{color:var(--petal)}
-.split blockquote{margin:0 0 14px;font-family:var(--display);font-size:19px;line-height:1.8;color:var(--title)}
+.split blockquote{margin:0 0 16px;padding-left:16px;border-left:2px solid var(--ice-dim);font-size:15.5px;line-height:1.85;color:var(--title)}
 .split p{margin:0 0 10px;font-size:15.5px}
 
 /* 겨울지기 */
@@ -246,13 +248,10 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
     <div class="head rv"><p class="num">I</p><h2>세계와 저주</h2><p>기계가 없는 중세 판타지, 검과 마법의 대륙</p><div class="orn"><i></i></div></div>
     <div class="chron rv">
       <div class="era"><div class="dot"></div><div class="body"><div class="etag">300년 전</div><h3>폭군의 기만</h3><p>300년 전 아나모티움 왕국을 다스리던 폭군 루톨로스 6세는 봄의 정령을 속여 혼인하려 했다. 그 힘으로 왕국의 영토를 넓히고, 스스로는 불사의 몸이 되려는 속셈이었다.</p></div></div>
-      <div class="era"><div class="dot"></div><div class="body"><div class="etag">그 직후</div><h3>봄의 정령의 소멸</h3><p>루톨로스에게 힘을 혹사당한 봄의 정령은 힘의 대부분을 빼앗기고, 끝내 존재 자체가 사라졌다.</p></div></div>
-      <div class="era"><div class="dot"></div><div class="body"><div class="etag">저주</div><h3>겨울의 정령의 분노</h3><p>봄의 정령의 죽음에 분노한 겨울의 정령이 루톨로스 6세를 죽이고, 아나모티움 왕국에 겨울의 저주를 내렸다.</p></div></div>
+      <div class="era"><div class="dot"></div><div class="body"><div class="etag">그 직후</div><h3>봄의 정령의 소멸</h3><p>루톨로스에게 힘을 착취당하던 봄의 정령은 힘의 대부분을 빼앗기고, 끝내 존재 자체가 사라졌다.</p></div></div>
+      <div class="era"><div class="dot"></div><div class="body"><div class="etag">저주</div><h3>겨울의 정령의 분노</h3><p>봄의 정령의 죽음에 분노한 겨울의 정령이 루톨로스 6세를 죽이고, 아나모티움 왕국에 겨울의 저주를 내렸다. 저주는 이 땅에만 걸려 있다.</p></div></div>
+      <div class="era"><div class="dot"></div><div class="body"><div class="etag">유일한 방법</div><h3>봄의 신부</h3><p>겨울의 정령은 저주를 일시적으로 누그러뜨릴 방법을 하나 알려 주었다. 그것이 「봄의 신부」다.</p></div></div>
       <div class="era now"><div class="dot"></div><div class="body"><div class="etag">지금 · 200년 남음</div><h3>끝나지 않는 겨울</h3><p>저주는 500년간 이어지고, 앞으로 200년이 남았다. 그동안 다른 계절은 오지 않고 매서운 눈보라만 몰아친다.</p></div></div>
-    </div>
-    <div class="note rv">
-      <div class="tag">THE ONLY WAY</div>
-      <p>겨울의 정령은 저주를 <b style="color:var(--title)">일시적으로 누그러뜨리는 방법</b>을 하나 알려 주었다.<br>그것이 <b style="color:var(--petal)">봄의 신부</b>다.<br><small style="color:var(--mute)">저주는 아나모티움의 땅에만 걸려 있다.</small></p>
     </div>
   </div>
 </section>
@@ -260,7 +259,6 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
 <section id="bride-system">
   <div class="wrap">
     <div class="head rv"><p class="num">II</p><h2>봄의 신부</h2><p>겨울을 달래는 열 번의 노래</p><div class="orn"><i></i></div></div>
-    <figure class="ph wide rv" data-img="tower" style="--r:21/9"><div class="phin"><b>IMAGE</b><span>왕궁 탑의 맨 위층</span><em>img/tower.webp</em></div></figure>
     <div class="grid rv">
       <div class="card"><div class="tag">ROLE</div><h3>흰 예복의 소녀</h3><p>20~25세의 젊은 여성이 맡는다. 흰 예복과 베일을 입고 왕궁 탑의 맨 위층에서 지낸다.</p></div>
       <div class="card"><div class="tag">SONGS</div><h3>열 번의 노래</h3><p>겨울 동안 약 2주에 한 번씩, 모두 열 곡을 불러 겨울의 정령을 위로한다.</p></div>
@@ -276,7 +274,7 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
   <div class="wrap">
     <div class="head rv"><p class="num">III</p><h2>열 번의 노래</h2><p>마디를 눌러 노래의 횟수를 바꿔 보세요</p><div class="orn"><i></i></div></div>
     <div class="songs rv">
-      <figure class="ph wide" data-img="songnight" style="--r:21/9"><div class="phin"><b>IMAGE</b><span>노래하는 밤</span><em>img/songnight.webp</em></div></figure>
+      <figure class="ph wide" data-img="songnight" style="--r:3/2"><div class="phin"><b>IMAGE</b><span>노래하는 밤</span><em>img/songnight.webp</em></div></figure>
       <div class="hair" aria-hidden="true"><span class="l a">ROOT</span><span class="l b">END</span><div class="strand" id="strand"></div></div>
       <div class="notes" id="notes" role="group" aria-label="부른 노래의 수"></div>
       <div class="songstate" id="songstate" aria-live="polite"></div>
@@ -294,7 +292,6 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
           <div class="pic" id="pic"><img src="img/bride.webp" alt="흰 예복과 베일을 쓴 린네아" width="832" height="1216"></div>
           <figcaption>LINNEA ARDEN</figcaption>
         </figure>
-        <div class="two"><figure class="ph " data-img="linnea-daily" style="--r:2/3"><div class="phin"><b>IMAGE</b><span>평소 모습 (양모 원피스와 망토)</span><em>img/linnea-daily.webp</em></div></figure><figure class="ph " data-img="orphanage" style="--r:2/3"><div class="phin"><b>IMAGE</b><span>고아원 아이들과</span><em>img/orphanage.webp</em></div></figure></div>
       </div>
       <div class="rv">
         <dl class="facts">
@@ -338,7 +335,7 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
 <section id="doctrine">
   <div class="wrap">
     <div class="head rv"><p class="num">VI</p><h2>교리와 민심</h2><p>300년 동안 죽음에 입혀진 의미</p><div class="orn"><i></i></div></div>
-    <figure class="ph wide rv" data-img="festival" style="--r:21/9"><div class="phin"><b>IMAGE</b><span>봄의 첫날 축제</span><em>img/festival.webp</em></div></figure>
+    <figure class="ph wide rv" data-img="festival" style="--r:3/2"><div class="phin"><b>IMAGE</b><span>봄의 첫날 축제</span><em>img/festival.webp</em></div></figure>
     <div class="split rv">
       <div>
         <div class="tag">OFFICIAL DOCTRINE</div>
@@ -358,7 +355,7 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
 <section id="rules" class="alt">
   <div class="wrap">
     <div class="head rv"><p class="num">VII</p><h2>규칙</h2><p>선발과 죽음, 그리고 법</p><div class="orn"><i></i></div></div>
-    <figure class="ph wide rv" data-img="gate" style="--r:21/9"><div class="phin"><b>IMAGE</b><span>왕도의 성문, 그 너머의 국경</span><em>img/gate.webp</em></div></figure>
+    <figure class="ph wide rv" data-img="gate" style="--r:3/2"><div class="phin"><b>IMAGE</b><span>왕도의 성문, 그 너머의 국경</span><em>img/gate.webp</em></div></figure>
     <div class="acc rv">
       <details open><summary>신부의 선발</summary><div>
         <p>신부는 가을이 끝날 무렵에 뽑힌다. 왕실과 성직자들이 지원자를 심사해 한 명을 고른다.</p>
