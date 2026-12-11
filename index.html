@@ -46,13 +46,12 @@ a{color:inherit}
 section,header{scroll-margin-top:56px}
 
 /* 히어로 */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;text-align:center;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;background:url(img/hero.webp) center 35%/cover no-repeat;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,17,25,.1) 0%,rgba(11,17,25,.1) 45%,rgba(11,17,25,.8) 82%,var(--bg) 100%)}
-.hero .inner{padding:0 20px 16vh;max-width:780px}
-.hero h1{margin:0 0 18px;font-family:var(--display);font-weight:300;font-size:clamp(34px,6.4vw,64px);line-height:1.3;letter-spacing:.04em;color:var(--title);text-shadow:0 2px 30px rgba(0,0,0,.7)}
-.hero .sub{margin:0;font-size:clamp(14px,1.8vw,17px);color:#dbe4ee;letter-spacing:.12em;text-shadow:0 2px 12px rgba(0,0,0,.85)}
-.cue{margin-top:38px;display:inline-flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:#cfdbe8;text-decoration:none;letter-spacing:.3em}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(8,12,18,.45),transparent 70%),linear-gradient(180deg,rgba(11,17,25,.15) 0%,rgba(11,17,25,.2) 55%,rgba(11,17,25,.85) 90%,var(--bg) 100%)}
+.hero .inner{padding:0 20px 6vh;max-width:900px}
+.hero h1{margin:0;font-family:var(--display);font-weight:600;font-size:clamp(42px,9vw,104px);line-height:1.25;letter-spacing:.05em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55),0 6px 60px rgba(0,0,0,.6)}
+.cue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:inline-flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;color:#cfdbe8;text-decoration:none;letter-spacing:.3em}
 .cue i{width:1px;height:40px;background:linear-gradient(var(--petal),transparent);animation:cue 2.4s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
 
@@ -88,6 +87,7 @@ h3{font-family:var(--display);font-weight:400;color:var(--title);font-size:24px;
 .era:nth-child(odd) .body{grid-column:1;grid-row:1;text-align:right}
 .era:nth-child(even) .body{grid-column:3;grid-row:1}
 .era .body p{margin:0}
+.etag{font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--petal);margin-bottom:6px}
 .era.now .dot{background:var(--petal);border-color:var(--petal);box-shadow:0 0 14px var(--petal)}
 
 .note{margin:64px auto 0;max-width:700px;border:1px solid rgba(156,203,232,.3);background:linear-gradient(180deg,rgba(156,203,232,.07),transparent);padding:28px 30px;text-align:center}
@@ -107,22 +107,12 @@ h3{font-family:var(--display);font-weight:400;color:var(--title);font-size:24px;
 .wide{margin:0 0 40px}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:52px}
 
-/* 석상 */
-.statues{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:center}
-.statues .pics{display:grid;gap:16px}
-.statues .pics .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.statues p{margin:0 0 14px}
-.statues .quote{border-left:2px solid var(--petal);padding:2px 0 2px 18px;margin:22px 0 0;font-family:var(--display);font-weight:300;font-size:18px;line-height:1.8;color:var(--title)}
-.statues .quote small{display:block;margin-top:6px;font-family:var(--serif);font-size:13px;color:var(--mute)}
-
 /* 신부 */
 .bride{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
 .side{display:grid;gap:14px;max-width:380px;width:100%;margin:0 auto}
 .side .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .portrait{border:1px solid var(--line);padding:8px;background:var(--panel)}
 .portrait .pic{position:relative;overflow:hidden}
-.portrait .pic.blue::after{opacity:.9}
-.portrait .pic::after{content:"";position:absolute;inset:0;background:var(--sky);mix-blend-mode:color;opacity:0;-webkit-mask-image:linear-gradient(180deg,transparent var(--cut,70%),#000 100%);mask-image:linear-gradient(180deg,transparent var(--cut,70%),#000 100%);transition:opacity .5s;pointer-events:none}
 .portrait img{width:100%;height:auto;aspect-ratio:832/1216;object-fit:cover}
 .portrait figcaption{font-family:var(--latin);font-style:italic;font-size:11px;letter-spacing:.2em;color:var(--mute);text-align:center;padding:10px 0 2px}
 .facts{display:grid;gap:10px;margin:0 0 26px}
@@ -180,10 +170,10 @@ h3{font-family:var(--display);font-weight:400;color:var(--title);font-size:24px;
 
 /* 겨울지기 */
 .keeper{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.keeper ul{margin:0;padding:0;list-style:none}
-.keeper li{position:relative;padding:0 0 14px 22px}
-.keeper li::before{content:"";position:absolute;left:2px;top:.8em;width:6px;height:6px;border:1px solid var(--petal);transform:rotate(45deg)}
-.you{border:1px solid rgba(244,184,200,.35);padding:28px 30px;background:linear-gradient(180deg,rgba(244,184,200,.08),transparent)}
+.kl{margin:18px 0 34px;padding:0;list-style:none}
+.kl li{position:relative;padding:0 0 12px 22px}
+.kl li::before{content:"";position:absolute;left:2px;top:.8em;width:6px;height:6px;border:1px solid var(--petal);transform:rotate(45deg)}
+.you{margin-top:8px;border:1px solid rgba(244,184,200,.35);padding:28px 30px;background:linear-gradient(180deg,rgba(244,184,200,.08),transparent)}
 .you p{margin:0 0 10px}
 
 /* 규칙 아코디언 */
@@ -196,17 +186,6 @@ h3{font-family:var(--display);font-weight:400;color:var(--title);font-size:24px;
 .acc summary:hover{color:var(--petal)}
 .acc details>div{padding:0 8px 24px}
 .acc details p{margin:0 0 10px}
-
-/* 숨겨진 진실 */
-.secret{max-width:700px;margin:0 auto;border:1px dashed var(--ice-dim);padding:34px;text-align:center;background:rgba(156,203,232,.04)}
-.secret .tag{color:var(--ice)}
-.secret button{margin-top:10px;background:none;border:1px solid var(--petal);color:var(--petal);font-family:var(--serif);font-size:15px;padding:10px 26px;cursor:pointer;transition:all .3s}
-.secret button:hover{background:var(--petal);color:#2a1219}
-.secret .rev{display:none;text-align:left;margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
-.secret.open .rev{display:block}
-.secret.open button{display:none}
-.say{font-family:var(--display);font-size:20px;color:var(--title);margin:6px 0 18px}
-.rev h3{font-size:20px;color:var(--petal)}
 
 /* 용어 */
 .gl{display:grid;gap:0;max-width:860px;margin:0 auto;grid-template-columns:1fr 1fr;column-gap:46px}
@@ -221,8 +200,7 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
   section{padding:84px 20px}
   .bride,.keeper,.split{grid-template-columns:1fr}
   .bride{gap:36px}
-  .duo,.statues{grid-template-columns:1fr}
-  .statues{gap:30px}
+  .duo{grid-template-columns:1fr}
   .split>div:last-child{border-left:0;border-top:1px solid var(--line)}
   .gl{grid-template-columns:1fr}
   .chron::before{left:7px}
@@ -249,7 +227,6 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
 <header class="hero" id="top">
   <div class="inner">
     <h1>기꺼이 사라질<br>봄의 신부에게</h1>
-    <p class="sub">아나모티움 왕국 · 제300대 봄의 신부 린네아</p>
     <a class="cue" href="#prologue">SCROLL<i></i></a>
   </div>
 </header>
@@ -257,7 +234,7 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
 <section id="prologue" class="prologue">
   <div class="narrow rv">
     <blockquote>
-      <p>대륙의 북쪽, <em>아나모티움</em>에는 계절이 하나뿐이다.</p>
+      <p>대륙의 북쪽, <em>아나모티움 왕국</em>에는 계절이 하나뿐이다.</p>
       <p>겨울의 정령이 내린 저주는 300년째 이 땅을 덮고 있고,<br>사람들은 매년 한 소녀의 노래로 겨우 봄을 얻는다.</p>
       <p>그리고 올해, 그 소녀는 <em>스스로 손을 들었다.</em></p>
     </blockquote>
@@ -267,12 +244,11 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
 <section id="world" class="alt">
   <div class="wrap">
     <div class="head rv"><p class="num">I</p><h2>세계와 저주</h2><p>기계가 없는 중세 판타지, 검과 마법의 대륙</p><div class="orn"><i></i></div></div>
-    <div class="duo rv"><figure class="ph " data-img="tyrant" style="--r:4/3"><div class="phin"><b>IMAGE</b><span>루톨로스 6세와 봄의 정령</span><em>img/tyrant.webp</em></div></figure><figure class="ph " data-img="curse" style="--r:4/3"><div class="phin"><b>IMAGE</b><span>겨울의 정령이 내린 저주</span><em>img/curse.webp</em></div></figure></div>
     <div class="chron rv">
-      <div class="era"><div class="dot"></div><div class="body"><div class="tag">300 YEARS AGO</div><h3>폭군의 기만</h3><p>루톨로스 6세는 봄의 정령을 속여 혼인하려 했다. 그 힘으로 왕국의 영토를 넓히고 불사를 얻으려는 속셈이었다.</p></div></div>
-      <div class="era"><div class="dot"></div><div class="body"><div class="tag">THE VANISHING</div><h3>봄의 정령의 소멸</h3><p>봄의 정령은 힘의 대부분을 빼앗기고 존재 자체가 사라졌다.</p></div></div>
-      <div class="era"><div class="dot"></div><div class="body"><div class="tag">THE CURSE</div><h3>겨울의 정령의 분노</h3><p>그 죽음에 분노한 겨울의 정령이 루톨로스 6세를 죽이고, 아나모티움에 겨울의 저주를 내렸다.</p></div></div>
-      <div class="era now"><div class="dot"></div><div class="body"><div class="tag">NOW · 200 YEARS LEFT</div><h3>끝나지 않는 겨울</h3><p>저주는 500년간 이어지고 앞으로 200년이 남았다. 다른 계절은 오지 않고, 매서운 눈보라만 몰아친다.</p></div></div>
+      <div class="era"><div class="dot"></div><div class="body"><div class="etag">300년 전</div><h3>폭군의 기만</h3><p>300년 전 아나모티움 왕국을 다스리던 폭군 루톨로스 6세는 봄의 정령을 속여 혼인하려 했다. 그 힘으로 왕국의 영토를 넓히고, 스스로는 불사의 몸이 되려는 속셈이었다.</p></div></div>
+      <div class="era"><div class="dot"></div><div class="body"><div class="etag">그 직후</div><h3>봄의 정령의 소멸</h3><p>루톨로스에게 힘을 혹사당한 봄의 정령은 힘의 대부분을 빼앗기고, 끝내 존재 자체가 사라졌다.</p></div></div>
+      <div class="era"><div class="dot"></div><div class="body"><div class="etag">저주</div><h3>겨울의 정령의 분노</h3><p>봄의 정령의 죽음에 분노한 겨울의 정령이 루톨로스 6세를 죽이고, 아나모티움 왕국에 겨울의 저주를 내렸다.</p></div></div>
+      <div class="era now"><div class="dot"></div><div class="body"><div class="etag">지금 · 200년 남음</div><h3>끝나지 않는 겨울</h3><p>저주는 500년간 이어지고, 앞으로 200년이 남았다. 그동안 다른 계절은 오지 않고 매서운 눈보라만 몰아친다.</p></div></div>
     </div>
     <div class="note rv">
       <div class="tag">THE ONLY WAY</div>
@@ -281,26 +257,9 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
   </div>
 </section>
 
-<section id="statues">
-  <div class="wrap">
-    <div class="head rv"><p class="num">II</p><h2>석상</h2><p>왕도 곳곳에 서 있는 역대 신부들</p><div class="orn"><i></i></div></div>
-    <div class="statues rv">
-      <div class="pics">
-        <figure class="ph" data-img="square" style="--r:3/2"><div class="phin"><b>IMAGE</b><span>왕도 광장과 신부의 석상</span><em>img/square.webp</em></div><figcaption>왕도 한복판의 광장</figcaption></figure>
-        <div class="pair"><figure class="ph " data-img="statue" style="--r:3/4"><div class="phin"><b>IMAGE</b><span>석상 가까이</span><em>img/statue.webp</em></div></figure><figure class="ph " data-img="statue2" style="--r:3/4"><div class="phin"><b>IMAGE</b><span>석상 아래의 꽃과 기도</span><em>img/statue2.webp</em></div></figure></div>
-      </div>
-      <div>
-        <p>왕도의 광장과 거리에는 역대 봄의 신부를 본뜬 석상이 서 있다. 조각가들이 돌로 깎은 것으로, 신부가 얼어붙어 석상이 된 것이 아니다. 신부는 열 번째 노래 뒤에 그저 쓰러져 죽을 뿐이다.</p>
-        <p>왕실과 성직자들은 석상을 신부의 영광을 기리는 증표라 가르친다. 사람들은 그 앞에서 고개를 숙이고 기도한다.</p>
-        <p class="quote">「석상을 이미 완성된 것처럼 대하는 시선이 싫어요.」<small>린네아는 자기 석상이 서게 될 날을 가볍게 농담으로 말하지만, 마음속으로는 그렇게 느낀다.</small></p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="bride-system">
   <div class="wrap">
-    <div class="head rv"><p class="num">III</p><h2>봄의 신부</h2><p>겨울을 달래는 열 번의 노래</p><div class="orn"><i></i></div></div>
+    <div class="head rv"><p class="num">II</p><h2>봄의 신부</h2><p>겨울을 달래는 열 번의 노래</p><div class="orn"><i></i></div></div>
     <figure class="ph wide rv" data-img="tower" style="--r:21/9"><div class="phin"><b>IMAGE</b><span>왕궁 탑의 맨 위층</span><em>img/tower.webp</em></div></figure>
     <div class="grid rv">
       <div class="card"><div class="tag">ROLE</div><h3>흰 예복의 소녀</h3><p>20~25세의 젊은 여성이 맡는다. 흰 예복과 베일을 입고 왕궁 탑의 맨 위층에서 지낸다.</p></div>
@@ -315,7 +274,7 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
 
 <section id="songs" class="alt">
   <div class="wrap">
-    <div class="head rv"><p class="num">IV</p><h2>열 번의 노래</h2><p>마디를 눌러 노래의 횟수를 바꿔 보세요</p><div class="orn"><i></i></div></div>
+    <div class="head rv"><p class="num">III</p><h2>열 번의 노래</h2><p>마디를 눌러 노래의 횟수를 바꿔 보세요</p><div class="orn"><i></i></div></div>
     <div class="songs rv">
       <figure class="ph wide" data-img="songnight" style="--r:21/9"><div class="phin"><b>IMAGE</b><span>노래하는 밤</span><em>img/songnight.webp</em></div></figure>
       <div class="hair" aria-hidden="true"><span class="l a">ROOT</span><span class="l b">END</span><div class="strand" id="strand"></div></div>
@@ -328,7 +287,7 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
 
 <section id="linnea">
   <div class="wrap">
-    <div class="head rv"><p class="num">V</p><h2>린네아 아르덴</h2><p>제300대 봄의 신부 · Linnea Arden</p><div class="orn"><i></i></div></div>
+    <div class="head rv"><p class="num">IV</p><h2>린네아 아르덴</h2><p>제300대 봄의 신부 · Linnea Arden</p><div class="orn"><i></i></div></div>
     <div class="bride">
       <div class="side rv">
         <figure class="portrait" style="margin:0">
@@ -340,57 +299,33 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
       <div class="rv">
         <dl class="facts">
           <div><dt>나이</dt><dd>21세</dd></div>
-          <div><dt>신분</dt><dd>왕도 하층 구역의 평민. 교구 고아원 일을 도우며 자랐다.</dd></div>
-          <div><dt>선발</dt><dd>자원하여 신부가 되었다.</dd></div>
-          <div><dt>현재</dt><dd>열 곡 중 3곡을 불렀다. 겨울지기는 두 번째, 첫 번째는 해임되었다.</dd></div>
-          <div><dt>외모</dt><dd>160cm. 앞머리 있는 긴 파스텔 핑크 머리에 가는 옆 땋은머리 두 가닥. 아래 3분의 1은 하늘색으로 변해 서리 맞은 풀처럼 푸석하다. 새잎 같은 녹색 눈. 손끝이 자주 차다.</dd></div>
-          <div><dt>복장</dt><dd>노래하는 밤에는 흰 예복과 베일, 작은 티아라. 평소에는 흰 양모 원피스에 털 안감 망토.</dd></div>
+          <div><dt>신분</dt><dd>왕도 하층 구역의 평민. 고아원 일을 도우며 자랐고, 스스로 자원해 신부가 되었다.</dd></div>
+          <div><dt>외모</dt><dd>파스텔 핑크 머리에 녹색 눈. 머리 아래쪽 3분의 1은 이미 하늘색으로 변했다. 손끝이 늘 차다.</dd></div>
+          <div><dt>현재</dt><dd>열 곡 중 3곡을 불렀다.</dd></div>
         </dl>
-
-        <h3>평판</h3>
-        <p>왕도 사람들은 그녀를 「성녀님」, 「신부님」이라 부른다. 어른들은 지나가면 고개 숙여 기도하지만, 죄책감에 눈을 마주치지 못하는 이도 많다. 고아원 아이들은 아직도 「언니」라 부르며 매달린다. 성직자들에게는 모범적인 신부이고, 왕실은 전임 겨울지기가 해임된 뒤로 그녀를 더 엄격히 지켜본다.</p>
-
         <h3>성격</h3>
-        <div class="bar"><b>밝고 명랑</b><i><b style="width:40%"></b></i><span>40%</span></div>
-        <div class="bar"><b>장난기</b><i><b style="width:25%"></b></i><span>25%</span></div>
-        <div class="bar"><b>살피는 다정함</b><i><b style="width:15%"></b></i><span>15%</span></div>
-        <div class="bar"><b>숨긴 두려움</b><i><b style="width:20%"></b></i><span>20%</span></div>
-        <p style="margin-top:14px">자신이 괜찮아 보이면 모두가 죄책감을 내려놓고 봄을 즐길 수 있다고 믿는다. 그 밝음은 남에게 주는 선물이자 스스로를 두른 벽이다. 누구에게나 친절하지만 누구와도 정말 가깝지는 않다. 진지한 이야기는 농담으로 돌리고, 전임 겨울지기가 해임된 뒤로는 새 겨울지기와도 일부러 다정하지만 단단한 거리를 둔다.</p>
-
-        <h3>말투와 버릇</h3>
-        <p>부드럽고 쾌활한 존댓말에 장난이 섞인다. 불안할수록 더 웃고 더 농담한다. 자기 죽음과 석상을 가볍게 농담거리로 삼고, 푸르러진 머리끝을 만지작거리다 들키면 놀리며 넘긴다. 노래하는 밤에는 말수가 줄고 웃음이 한 박자 늦다.</p>
-
-        <h3>좋아하는 것</h3>
-        <div class="chips"><span>아이들의 웃음소리</span><span>꽃</span><span>꿀 탄 따뜻한 우유</span><span>하층 구역의 갓 구운 빵 냄새</span><span>국경 너머의 이야기, 특히 바다</span></div>
-        <h3>싫어하는 것</h3>
-        <div class="chips no"><span>「성녀」라 불리는 것</span><span>동정</span><span>「영광」, 「속죄」</span><span>석상을 이미 완성된 것처럼 대하는 시선</span><span>노래 뒤에 혼자 남는 것</span><span>추위 (절대 인정하지 않는다)</span></div>
-
-        <h3>소망</h3>
-        <p><b style="color:var(--title)">목표</b> · 열 곡을 웃으며 끝내서, 아이들이 자신을 슬픈 모습으로 기억하지 않게 하는 것.<br>
-        <b style="color:var(--title)">작은 소원</b> · 자신이 부른 봄을 단 한 번이라도 직접 보는 것. 어떤 신부도 보지 못했다. 봄이 오기 전날 밤에 모두 죽기 때문이다.<br>
-        <b style="color:var(--title)">진짜 바람</b> · 성녀나 석상이 아니라 「린네아」로 기억되는 것. 그리고 살고 싶다는 것.</p>
-        <p>그녀가 노래하는 이유는 의무가 아니라 애정이다. 속죄의 교리를 진심으로 믿지 않는다. 다만 사람들을 사랑하기에 노래한다.</p>
+        <p>밝고 장난기가 많고 눈치가 빠르다. 하지만 그 밝음은 모두가 죄책감을 내려놓을 수 있게 스스로 두른 벽이다. 속에는 두려움과 살고 싶은 마음이 있다. 진지한 이야기는 농담으로 돌리고, 누구에게나 친절하지만 누구와도 정말 가깝지는 않다. 말투는 부드럽고 쾌활한 존댓말이다.</p>
+        <p>사람들은 그녀를 「성녀님」이라 부르지만, 린네아는 그 호칭을 싫어한다.</p>
+        <h3>바람</h3>
+        <p>열 곡을 웃으며 끝내서 아이들이 자신을 슬프게 기억하지 않게 하는 것. 그리고 성녀나 석상이 아닌 「린네아」로 기억되는 것.</p>
       </div>
     </div>
   </div>
 </section>
 
 <section id="keeper" class="alt">
-  <div class="wrap">
-    <div class="head rv"><p class="num">VI</p><h2>겨울지기</h2><p>신부의 곁을 지키는 사람</p><div class="orn"><i></i></div></div>
-    <div class="keeper">
-      <div class="rv">
-        <p>300년간 관습으로 이어진 신부 제도의 전통 직책이다.</p>
-        <ul>
-          <li>신부와 함께 탑에 머물며 그녀를 지킨다.</li>
-          <li>노래하는 모든 밤을 곁에서 지켜보고, 마지막 노래를 곁에서 듣고, 장례를 돕는다.</li>
-          <li>신분은 묻지 않는다. 누구든 될 수 있다.</li>
-          <li>신부가 선발되고 일주일 안에, 지원자 가운데 신부가 직접 고른다.</li>
-          <li>겨울지기가 떠나면 지원자를 다시 모아 신부가 새로 고른다.</li>
-        </ul>
-        <div style="margin-top:22px"><figure class="ph " data-img="keeper" style="--r:4/3"><div class="phin"><b>IMAGE</b><span>탑에서 함께하는 신부와 겨울지기</span><em>img/keeper.webp</em></div></figure></div>
-      </div>
-      <div class="you rv">
+  <div class="narrow">
+    <div class="head rv"><p class="num">V</p><h2>겨울지기</h2><p>신부의 곁을 지키는 사람</p><div class="orn"><i></i></div></div>
+    <div class="rv">
+      <p>300년간 관습으로 이어진 신부 제도의 전통 직책이다.</p>
+      <ul class="kl">
+        <li>신부와 함께 탑에 머물며 그녀를 지킨다.</li>
+        <li>노래하는 모든 밤을 곁에서 지켜보고, 마지막 노래를 곁에서 듣고, 장례를 돕는다.</li>
+        <li>신분은 묻지 않는다. 누구든 될 수 있다.</li>
+        <li>신부가 선발되고 일주일 안에, 지원자 가운데 신부가 직접 고른다.</li>
+        <li>겨울지기가 떠나면 지원자를 다시 모아 신부가 새로 고른다.</li>
+      </ul>
+      <div class="you">
         <div class="tag">YOU</div>
         <h3>당신은 두 번째 겨울지기</h3>
         <p>현재 신부 린네아의 겨울지기로 뽑힌 사람이 바로 당신이다.</p>
@@ -402,7 +337,7 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
 
 <section id="doctrine">
   <div class="wrap">
-    <div class="head rv"><p class="num">VII</p><h2>교리와 민심</h2><p>300년 동안 죽음에 입혀진 의미</p><div class="orn"><i></i></div></div>
+    <div class="head rv"><p class="num">VI</p><h2>교리와 민심</h2><p>300년 동안 죽음에 입혀진 의미</p><div class="orn"><i></i></div></div>
     <figure class="ph wide rv" data-img="festival" style="--r:21/9"><div class="phin"><b>IMAGE</b><span>봄의 첫날 축제</span><em>img/festival.webp</em></div></figure>
     <div class="split rv">
       <div>
@@ -422,7 +357,7 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
 
 <section id="rules" class="alt">
   <div class="wrap">
-    <div class="head rv"><p class="num">VIII</p><h2>규칙</h2><p>선발과 죽음, 그리고 법</p><div class="orn"><i></i></div></div>
+    <div class="head rv"><p class="num">VII</p><h2>규칙</h2><p>선발과 죽음, 그리고 법</p><div class="orn"><i></i></div></div>
     <figure class="ph wide rv" data-img="gate" style="--r:21/9"><div class="phin"><b>IMAGE</b><span>왕도의 성문, 그 너머의 국경</span><em>img/gate.webp</em></div></figure>
     <div class="acc rv">
       <details open><summary>신부의 선발</summary><div>
@@ -434,7 +369,6 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
         <p>신부는 노래 외의 이유로 죽어서는 안 된다. 특히 박해로 죽어서는 안 된다. 살해뿐 아니라 강요와 압박 끝에 스스로 택한 죽음도 박해에 속한다.</p>
         <p>박해로 죽으면 겨울은 끝나지 않고 새 신부도 뽑을 수 없다. 반면 노래를 거부한 신부가 병이나 노환으로 자연사했다면 이후 새 신부를 뽑을 수 있다.</p>
         <p>이 규칙은 겨울의 정령이 직접 말했다는 전설로 전해진다. 사실인지는 알 수 없지만 많은 이들이 믿는다. 겨울의 정령은 죽음이 정당한지 스스로 판단하고, 부당하다고 여기면 다음 신부를 받아들이지 않는다고 한다. 확실히 아는 이가 없으니 왕실조차 독을 쓰는 도박은 하지 못한다. 잘못 걸면 왕국이 200년간 겨울에 갇힌다.</p>
-        <p style="color:var(--mute)">겨울의 정령은 이 이야기에서 실체로 등장하지 않고, 평소에는 모습을 드러내지 않는다.</p>
       </div></details>
       <details><summary>신부의 행동 범위</summary><div>
         <p>신부는 자유롭게 외출하고 돌아다닐 수 있다. 다만 반드시 겨울지기와 동행해야 하며 왕도를 벗어날 수 없다.</p>
@@ -443,7 +377,7 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
       <details><summary>머리카락과 노래의 규칙</summary><div>
         <p><b style="color:var(--title)">머리카락을 자르면</b> 아무 효과가 없다. 머리카락은 몸속의 냉기를 보여 주는 징표일 뿐이다. 잘라도 이미 변했던 만큼 하늘색 머리카락이 다시 자란다.</p>
         <p><b style="color:var(--title)">다른 사람이 대신 부르면</b> 아무 일도 일어나지 않는다. 겨울의 정령은 신부의 노래만 듣는다. 함께 불러도 마찬가지다.</p>
-        <p><b style="color:var(--title)">노래를 멈췄다 다시 시작하면</b> 멈춘 곳부터 이어진다. 6번째에서 멈췄다면 4곡이 남는다.</p>
+        <p><b style="color:var(--title)">노래를 멈췄다 다시 시작하면</b> 멈춘 곳부터 이어진다. 6번째에서 멈췄다면 4번이 남는다.</p>
       </div></details>
       <details><summary>마법과 치유</summary><div>
         <p>정령의 냉기는 인간의 힘으로 한 번에 되돌릴 수 없다. 다만 마법이나 의술로 고통을 덜고, 냉기가 퍼지는 속도를 늦추고, 저주의 단서를 연구하는 것은 가능하다. 그런 시도에는 대가가 따르며, 근본적인 해결에는 오랜 노력이 필요하다.</p>
@@ -452,43 +386,9 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
   </div>
 </section>
 
-<section id="nospring">
-  <div class="wrap">
-    <div class="head rv"><p class="num">IX</p><h2>봄이 오지 않는다면</h2><p>왕실과 성직자가 제도에 매달리는 진짜 이유</p><div class="orn"><i></i></div></div>
-    <figure class="ph wide rv" data-img="fields" style="--r:21/9"><div class="phin"><b>IMAGE</b><span>눈 아래 묻힌 들판</span><em>img/fields.webp</em></div></figure>
-    <div class="grid rv">
-      <div class="card"><div class="tag">HARVEST</div><h3>사라지는 수확</h3><p>사람들이 당장 죽지는 않는다. 매년 긴 겨울을 이미 견뎌 왔다. 진짜 문제는 수확이 사라진다는 것이다.</p></div>
-      <div class="card"><div class="tag">TRADE</div><h3>사 와야 하는 겨울</h3><p>남은 이들은 이웃 나라에서 식량과 연료를 사 와야 하고, 왕국은 빠르게 가난해진다.</p></div>
-      <div class="card"><div class="tag">BORDER</div><h3>국경 너머</h3><p>저주는 아나모티움의 땅에만 걸려 있어, 계절이 돌아오는 땅으로 이주하면 살 수 있다.</p></div>
-      <div class="card warn"><div class="tag">WHY THEY STAY</div><h3>떠나지 않는 사람들</h3><p>신부가 매년 계절을 되돌려 왔고 「폭군의 죄는 모두의 죄」라는 교리가 사람들을 땅에 묶었기에 이주하는 이는 거의 없었다. 백성이 떠나면 왕국이 무너진다. 그것이 신부 제도에 매달리는 가장 큰 이유다.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="secret" class="alt">
-  <div class="wrap">
-    <div class="head rv"><p class="num">X</p><h2>숨겨진 이야기</h2><p>이야기의 끝에서 알게 될 것</p><div class="orn"><i></i></div></div>
-    <div class="secret rv" id="secret">
-      <div class="tag">SPOILER</div>
-      <p>린네아는 왜 당신을 겨울지기로 골랐을까요?<br>설정집을 읽는 사람이 아니라 이야기 속 당신이라면, 이 대답은 직접 들어야 합니다.</p>
-      <button id="reveal" type="button">그래도 펼쳐 본다</button>
-      <div class="rev">
-        <h3>그녀가 처음 하는 말</h3>
-        <p class="say">「당신이 저한테 빠질 사람처럼 안 보였거든요.」</p>
-        <p style="color:var(--mute)">장난기 섞인 반쪽짜리 진실이다. 전임 겨울지기에게 일어난 일 때문에 나온 말이다.</p>
-        <h3 style="margin-top:22px">진짜 이유</h3>
-        <p>선발 자리에서 다른 지원자들은 모두 그녀를 「성녀님」이라 부르며 고개를 숙이거나, 동정의 눈으로 보거나, 역할의 영예를 탐냈다. 오직 당신만이 그녀를 한 사람으로 바라보았다.</p>
-        <p>그녀는 이 사람이라면 마지막까지 자신을 「신부」가 아닌 「린네아」로 봐 줄 거라 믿고 당신을 골랐다. <span style="color:var(--mute)">(그녀가 마음을 완전히 열었을 때에만 밝혀진다.)</span></p>
-        <h3 style="margin-top:22px">그녀의 결핍</h3>
-        <p>두려움을 누구에게도 보인 적이 없다. 자신의 두려움이 그녀가 목숨을 바쳐 지키려는 사람들에게 짐이 될 거라 믿기 때문이다. 전임 겨울지기의 해임도 자기 탓이라는 죄책감을 안고 있다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="glossary">
   <div class="wrap">
-    <div class="head rv"><p class="num">XI</p><h2>용어</h2><p>겨울 아래에서 쓰이는 말들</p><div class="orn"><i></i></div></div>
+    <div class="head rv"><p class="num">VIII</p><h2>용어</h2><p>겨울 아래에서 쓰이는 말들</p><div class="orn"><i></i></div></div>
     <dl class="gl rv">
       <div><dt>아나모티움</dt><dd>대륙 북쪽의 왕국. 겨울의 저주가 걸린 유일한 땅.</dd></div>
       <div><dt>루톨로스 6세</dt><dd>봄의 정령을 속이려다 겨울의 정령에게 죽은 폭군.</dd></div>
@@ -509,7 +409,7 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)};
-  var secs=[['world','세계'],['statues','석상'],['bride-system','신부'],['songs','노래'],['linnea','린네아'],['keeper','겨울지기'],['doctrine','교리'],['rules','규칙'],['nospring','봄이 없다면'],['secret','숨겨진 이야기'],['glossary','용어']];
+  var secs=[['world','세계'],['bride-system','신부'],['songs','노래'],['linnea','린네아'],['keeper','겨울지기'],['doctrine','교리'],['rules','규칙'],['glossary','용어']];
   var ul=$('#links');
   secs.forEach(function(s){var li=document.createElement('li');li.innerHTML='<a class="l" href="#'+s[0]+'">'+s[1]+'</a>';ul.appendChild(li)});
   var ls=[].slice.call(ul.querySelectorAll('a'));
@@ -544,15 +444,13 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
     ['아홉 번째 노래','거의 모든 머리카락이 하늘색이다. 다음이 마지막이다.'],
     ['열 번째 노래 · 마지막 밤','모든 온기를 빼앗기고, 신부는 그 자리에서 쓰러진다. 이튿날 봄이 온다. 그 봄을 직접 본 신부는 아직 없다.']
   ];
-  var notes=$('#notes'),state=$('#songstate'),strand=$('#strand'),pic=$('#pic'),CUR=3;
+  var notes=$('#notes'),state=$('#songstate'),strand=$('#strand'),CUR=3;
   for(var i=0;i<=10;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',i+'곡');b.innerHTML='<span>'+i+'</span>';b.dataset.n=i;notes.appendChild(b)}
   function setSongs(n){
     var p=Math.round(100-n*10); /* 푸른 부분이 오른쪽(끝)에서부터 늘어난다 */
     strand.style.setProperty('--p',p+'%');
     [].forEach.call(notes.children,function(b){var k=+b.dataset.n;b.classList.toggle('on',k>0&&k<=n);b.classList.toggle('cur',k===CUR)});
     state.innerHTML='<div class="tag">'+n+' / 10</div><h3>'+ST[n][0]+'</h3><p>'+ST[n][1]+'</p>';
-    pic.style.setProperty('--cut',(100-n*10)+'%');
-    pic.classList.toggle('blue',n>0);
   }
   notes.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setSongs(+b.dataset.n)});
   setSongs(3);
@@ -563,8 +461,6 @@ footer b{font-family:var(--latin);font-style:italic;letter-spacing:.34em;color:v
     (function t(){if(i>=ex.length)return;var m=new Image();m.onload=function(){m.alt=f.querySelector('span').textContent;f.insertBefore(m,f.firstChild);f.classList.add('has')};m.onerror=function(){i++;t()};m.src='img/'+n+'.'+ex[i]})();
   });
 
-  /* 숨겨진 이야기 */
-  $('#reveal').addEventListener('click',function(){$('#secret').classList.add('open')});
 
   /* 눈 */
   var c=$('#snow'),x=c.getContext('2d'),W,H,F=[],N;
